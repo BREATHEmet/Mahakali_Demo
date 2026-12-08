@@ -1,0 +1,37 @@
+{
+  "business": {
+    "name": "Mahakali Jewellers",
+    "tagline": "Live Bullion Rates",
+    "phone": "+91 93279 46917",
+    "phone2": "+91 63591 69160",
+    "whatsapp": "+91 93279 46917",
+    "email": "",
+    "address": "",
+    "logo": "/Media/Mahalaxmi_Logo.png",
+    "favicon": "/Media/favicon.ico"
+  },
+  "theme": {
+    "primaryColor": "#134258",
+    "accentColor": "#D9B25F"
+  },
+  "marquee": {
+    "enabled": true,
+    "text": "THESE RATES ARE FOR REFERENCE ONLY. TO BOOK YOUR ORDER, CALL AT OFFICE NUMBER.   •   ये दरें केवल संदर्भ के लिए हैं। ऑर्डर बुक करने के लिए कार्यालय नंबर पर कॉल करें।"
+  },
+  "socials": {
+    "instagram": "https://www.instagram.com/mahakalijewellers_/",
+    "facebook": "https://www.facebook.com/MahakaliJewellers",
+    "website": ""
+  },
+  "footer": {
+    "showPhone": true,
+    "showWhatsapp": true,
+    "showAddress": false,
+    "showEmail": false,
+    "copyright": "© 2025 Mahakali Jewellers. All rates are indicative.",
+    "developer": {
+      "text": "A Digital Product by Breathe Visuals",
+      "link": "https://www.instagram.com/breathe.visuals/"
+    }
+  }
+}
