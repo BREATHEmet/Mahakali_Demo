@@ -275,13 +275,12 @@ function buildGoldPage(admin) {
   h += '<div class="gold-overview-grid">';
 
   if (secs.karatRates !== false && gr.karats?.length) {
-    const cards = gr.karats.map(k => `
-      <div class="karat-card" id="karat-card-${kid(k.name)}">
-        <div class="karat-label">${esc(k.name)}</div>
-        <div class="karat-purity">${esc(k.purity || '')}</div>
-        <div class="karat-price" id="kp-${kid(k.name)}">—</div>
-        <div class="karat-unit">per 10g</div>
-      </div>`).join('');
+    const rows = gr.karats.map(k => `
+      <tr class="karat-row" id="karat-row-${kid(k.name)}">
+        <th scope="row" class="karat-row-label">${esc(k.name)}</th>
+        <td class="karat-row-purity">${esc(k.purity || '')}</td>
+        <td class="karat-row-price"><span class="karat-price" id="kp-${kid(k.name)}">—</span></td>
+      </tr>`).join('');
 
     h += `
     <section class="section gold-overview-section" aria-label="Karat Rates">
@@ -289,7 +288,12 @@ function buildGoldPage(admin) {
         <span class="section-title">Karat Rates <span class="karat-wogst-badge">BEFORE GST</span></span>
         <span class="section-subtitle">Base: BEFORE GST &nbsp;·&nbsp; Sell</span>
       </div>
-      <div class="karat-grid" id="karatGrid">${cards}</div>
+      <div class="table-wrap karat-table-wrap">
+        <table class="karat-table" aria-label="Karat rates before GST">
+          <thead><tr><th scope="col">Karat</th><th scope="col">Purity</th><th scope="col">Sell per 10g</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
     </section>`;
   }
 

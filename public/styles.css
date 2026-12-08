@@ -1177,25 +1177,52 @@ html, body { overflow-x: hidden; }
   overflow: visible;
 }
 .gold-overview-section .table-wrap { border-radius: var(--radius-sm); }
-.gold-overview-section .karat-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+.karat-table-wrap { overflow: hidden; border-radius: var(--radius-sm); }
+.karat-table { width: 100%; min-width: 0; table-layout: fixed; }
+.karat-table thead th {
+  padding: 11px 12px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: left;
 }
-.gold-overview-section .karat-card {
-  min-width: 0;
-  padding: 14px 8px;
+.karat-table thead th:last-child { text-align: right; }
+.karat-table tbody tr { border-bottom: 1px solid var(--border-soft); }
+.karat-table tbody tr:last-child { border-bottom: 0; }
+.karat-table tbody tr:nth-child(even) { background: var(--surface2); }
+.karat-table tbody th,
+.karat-table tbody td { padding: 10px 12px; vertical-align: middle; }
+.karat-table tbody th.karat-row-label {
+  width: 27%;
+  color: var(--brand);
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: left;
 }
-.gold-overview-section .karat-label {
-  font-size: clamp(1.05rem, 1.45vw, 1.5rem);
+.karat-table tbody td.karat-row-purity {
+  width: 30%;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
 }
-.gold-overview-section .karat-price {
-  font-size: clamp(0.95rem, 1.2vw, 1.35rem);
-  overflow-wrap: anywhere;
+.karat-table tbody td.karat-row-price { text-align: right; }
+.karat-table .karat-price {
+  display: inline-block;
+  min-height: 0;
+  margin: 0;
+  color: var(--gold-dark);
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(1rem, 1.2vw, 1.3rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (min-width: 768px) {
   .gold-overview-section { padding: 18px; }
-  .gold-overview-section .karat-grid { gap: 12px; }
 }
 
 @media (min-width: 1100px) {
@@ -1211,6 +1238,9 @@ html, body { overflow-x: hidden; }
   .gold-overview-section .section-label { align-items: flex-start; }
   .gold-overview-section .section-title { font-size: 1rem; }
   .gold-overview-section .section-subtitle { font-size: 0.68rem; }
-  .gold-overview-section .karat-grid { gap: 7px; }
-  .gold-overview-section .karat-card { padding: 11px 5px; }
+  .karat-table thead th { padding: 9px 8px; font-size: 0.68rem; }
+  .karat-table tbody th,
+  .karat-table tbody td { padding: 9px 8px; }
+  .karat-table tbody th.karat-row-label { font-size: 1rem; }
+  .karat-table tbody td.karat-row-purity { font-size: 0.72rem; }
 }
