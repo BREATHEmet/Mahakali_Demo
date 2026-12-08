@@ -312,8 +312,6 @@ function buildGoldPage(admin) {
     </section>`;
   }
 
-  h += '</div>';
-
   const showF = secs.futureRates !== false;
   const showS = secs.spotRates !== false;
   if (showF || showS) {
@@ -327,7 +325,7 @@ function buildGoldPage(admin) {
 
     let cards = '';
     if (showF) cards += `
-      <section class="slider-card" aria-label="Future Rates">
+      <section class="slider-card future-rate-card" aria-label="Future Rates">
         <div class="card-header">
           <h2 class="card-title">Future Rates</h2>
           <span class="live-pill"><span class="live-dot"></span>Live</span>
@@ -335,7 +333,7 @@ function buildGoldPage(admin) {
         <div class="table-wrap" id="futureBox"><p class="empty-msg">Connecting…</p></div>
       </section>`;
     if (showS) cards += `
-      <section class="slider-card" aria-label="Spot Rates">
+      <section class="slider-card spot-rate-card" aria-label="Spot Rates">
         <div class="card-header">
           <h2 class="card-title">Spot Rates</h2>
           <span class="live-pill"><span class="live-dot"></span>Live</span>
@@ -344,7 +342,7 @@ function buildGoldPage(admin) {
       </section>`;
 
     h += `
-    <section class="section" aria-label="Market Rates">
+    <section class="section market-rates-section" aria-label="Market Rates">
       <div class="section-label">
         <span class="section-title">Market Rates</span>
         ${dots}
@@ -352,6 +350,8 @@ function buildGoldPage(admin) {
       <div class="slider-track" id="rateSlider">${cards}</div>
     </section>`;
   }
+
+  h += '</div>';
 
   return h;
 }

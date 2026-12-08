@@ -1230,6 +1230,32 @@ html, body { overflow-x: hidden; }
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: 20px;
   }
+  .gold-overview-section[aria-label="Karat Rates"] {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+  .gold-overview-section[aria-label="Gold Products"] {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .market-rates-section {
+    display: contents;
+  }
+  .market-rates-section > .section-label { display: none; }
+  .market-rates-section > .slider-track { display: contents; }
+  .market-rates-section .slider-card {
+    min-width: 0;
+    flex: initial;
+    padding: 16px;
+  }
+  .market-rates-section .future-rate-card {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .market-rates-section .spot-rate-card {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
 }
 
 @media (max-width: 480px) {
